@@ -1,0 +1,2199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173f85">
+  <title>KaamKhoj Jobs</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+/* JOB SEEKER DASHBOARD */
+
+#jobSeekerDashboard {
+  margin: 15px 0;
+  padding: 15px;
+  background: #ffffff;
+  border-radius: 14px;
+}
+
+#jobSeekerDashboard h2 {
+  color: #173f85;
+  margin-bottom: 5px;
+}
+
+#jobSeekerDashboard > p {
+  color: #667085;
+  margin-bottom: 18px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dashboard-card {
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  border: 1px solid #e5eaf2;
+}
+
+.dashboard-card h3 {
+  font-size: 27px;
+  margin: 8px 0 4px;
+  color: #173f85;
+}
+
+.dashboard-card p {
+  font-size: 13px;
+  margin: 0;
+  color: #475467;
+}
+
+.dashboard-icon {
+  font-size: 25px;
+}
+
+.total-card { background: #eaf2ff; }
+.pending-card { background: #fff4dc; }
+.accepted-card { background: #e4f6eb; }
+.rejected-card { background: #fdeaea; }
+
+.favorite-card {
+  background: #fff8e6;
+  margin-top: 12px;
+}
+
+@media (max-width: 350px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+
+
+<header class="header">
+  <div class="brand">
+    <img
+      src="kaamkhoj-logo.svg"
+      alt="KaamKhoj Jobs - Find work. Build your future."
+      style="display:block; width:270px; max-width:100%; max-height:110px; object-fit:contain;"
+    >
+  </div>
+
+  <select id="language" aria-label="Choose language">
+    <option value="en">English</option>
+    <option value="ne">नेपाली</option>
+    <option value="hi">हिन्दी</option>
+  </select>
+</header>
+
+
+<section id="adminPage" class="page hidden">
+
+  <!-- ADMIN DASHBOARD OVERVIEW -->
+  
+<div class="admin-overview-grid" id="adminOverview">
+
+  <div class="admin-stat-card users-card">
+    <div class="admin-stat-icon">👥</div>
+    <p>Total Users</p>
+    <h3 id="overviewUsers">0</h3>
+  </div>
+
+  <div class="admin-stat-card employers-card">
+    <div class="admin-stat-icon">🏢</div>
+    <p>Total Employers</p>
+    <h3 id="overviewEmployers">0</h3>
+  </div>
+
+  <div class="admin-stat-card jobs-card">
+    <div class="admin-stat-icon">💼</div>
+    <p>Total Jobs</p>
+    <h3 id="overviewJobs">0</h3>
+  </div>
+
+  <div class="admin-stat-card applications-card">
+    <div class="admin-stat-icon">📨</div>
+    <p>Total Applications</p>
+    <h3 id="overviewApplications">0</h3>
+  </div>
+
+</div>
+
+<!-- ADMIN PLATFORM OVERVIEW CHART -->
+
+<div class="admin-panel" id="adminPlatformOverview">
+
+  <h3>📊 Platform Overview</h3>
+
+  <p>Overview of users, employers, jobs and applications.</p>
+
+  <div id="adminPlatformChart" class="admin-platform-chart">
+    <p>Platform statistics are loading...</p>
+  </div>
+
+</div>
+
+<!-- END ADMIN PLATFORM OVERVIEW CHART -->
+
+  
+  <!-- ADMIN QUICK NAVIGATION -->
+
+  <hr>
+
+  <h3>Admin Quick Navigation</h3>
+
+  <nav class="admin-navigation">
+    <a href="#adminOverview">🏠 Back to Admin Overview</a>
+
+    <a href="#adminCurrencySettings">💱 Currency Settings</a>
+
+    <a href="#adminDataBackup">💾 Data Backup</a>
+
+    <a href="#adminActivitySection">📋 Activity Logs</a>
+
+    <a href="#adminNotificationsSection">🔔 Notifications</a>
+
+    <a href="#adminVerificationSection">🏢 Employer Verification</a>
+
+    <a href="#adminJobManagement">💼 Job Management</a>
+
+    <a href="#adminApplicationManagement">📨 Applications</a>
+
+    <a href="#adminUserManagement">👥 User Management</a>
+
+    <a href="#adminEmployerManagement">🏬 Employer Management</a>
+    <a href="#adminFeedbackManagement">💬 Customer Feedback</a>
+
+  </nav>
+
+  <hr>
+
+
+<!-- ADMIN CURRENCY SETTINGS -->
+<hr>
+
+<h3 id="adminCurrencySettings">Currency Exchange Settings</h3>
+
+<div class="job-card">
+
+  <h4>Live Market Exchange Rates</h4>
+
+  <p>
+    USD to NPR:
+    <strong id="adminLiveUsdNpr">Loading...</strong>
+  </p>
+
+  <p>
+    PI to USD:
+    <strong id="adminLivePiUsd">Loading...</strong>
+  </p>
+
+  <p>
+    PI to NPR:
+    <strong id="adminLivePiNpr">Loading...</strong>
+  </p>
+   
+  <p style="font-size: 13px; color: #b7791f;">
+    Disclaimer: PI prices are market estimates for
+    informational purposes only. They are not official,
+    guaranteed, or fixed Pi Network exchange rates.
+    Actual trading prices may vary.
+  </p>
+
+  <p id="adminLiveRatesUpdatedAt">
+    Last updated: Loading...
+  </p>
+
+  <p id="adminLiveRatesSource">
+    Rate source: Checking...
+  </p>
+
+  <button id="adminRefreshLiveRates">
+    Refresh Live Rates
+  </button>
+
+  <hr>
+
+  <h4>Administrator Fallback Rate</h4>
+
+  <p>Saved USD to NPR Exchange Rate</p>
+
+  <p>
+    1 USD =
+    <strong id="adminCurrentExchangeRate">Loading...</strong>
+    NPR
+  </p>
+
+  <label for="adminNewExchangeRate">
+    Update Fallback Exchange Rate
+  </label>
+
+  <input
+    type="number"
+    id="adminNewExchangeRate"
+    placeholder="Example: 135"
+    min="0.01"
+    step="0.01"
+  >
+
+  <button id="updateCurrencyRate">
+    Update Fallback Rate
+  </button>
+
+  
+  <p id="currencySettingsMessage">
+    Currency settings are loading...
+  </p>
+
+  <hr>
+
+  <h4>Currency Rate History</h4>
+
+  <p>
+    Previous and newly saved exchange rates.
+  </p>
+
+  <button id="refreshCurrencyHistory">
+    Refresh Currency History
+  </button>
+
+  <div id="adminCurrencyHistoryList">
+  <p>Currency history is loading...</p>
+</div>
+
+<button id="showMoreCurrencyHistory" style="display: none;">
+  Show More
+</button>
+
+</div>
+<!-- END ADMIN CURRENCY SETTINGS -->
+
+
+<!-- ADMIN DATA BACKUP -->
+
+  <h3 id="adminDataBackup">Admin Data Backup</h3>
+
+  <button id="exportAdminBackup">
+    Download Admin Data Backup
+  </button>
+
+  <hr>
+
+  <!-- ADMIN BACKUP HISTORY -->
+  <h3>Admin Backup History</h3>
+
+  <button id="refreshAdminBackupHistory">
+    Refresh Backup History
+  </button>
+
+  <div id="adminBackupHistoryList">
+    No backup history yet.
+  </div>
+
+  <hr>
+
+  <!-- ADMIN ACTIVITY LOG -->
+  <h3 id="adminActivitySection">Admin Activity Log</h3>
+
+  <button id="exportAdminActivityLog">
+    Export Admin Activity Log (CSV)
+  </button>
+
+  <input type="text" id="adminActivitySearch"
+    placeholder="Search by action or details...">
+
+  <select id="adminActivityFilter">
+    <option value="all">All Activities</option>
+    <option value="Job Approved">Job Approved</option>
+    <option value="Job Rejected">Job Rejected</option>
+    <option value="Job Deleted">Job Deleted</option>
+    <option value="Application Under Review">Application Under Review</option>
+    <option value="Application Accepted">Application Accepted</option>
+    <option value="Application Rejected">Application Rejected</option>
+  </select>
+
+  <div id="adminActivityLog">
+  No admin activity yet.
+</div>
+
+<button id="showMoreAdminActivity" style="display: none;">
+  Show More
+</button>
+
+  <!-- ADMIN NOTIFICATIONS -->
+  <h3 id="adminNotificationsSection">Admin Notifications</h3>
+
+  <label>
+    <input type="checkbox" id="adminNotificationSound">
+    Enable notification sound
+  </label>
+
+  <button id="refreshAdminNotifications">
+    Refresh Notifications
+  </button>
+
+  <p>
+    Last refreshed:
+    <strong id="adminNotificationRefreshTime">Not refreshed yet</strong>
+  </p>
+
+  <p>
+    Pending Jobs:
+    <strong id="adminPendingJobCount">0</strong>
+  </p>
+
+  <div id="adminNotificationsList">
+    No notifications yet.
+  </div>
+
+  <!-- ADMIN APPLICATION NOTIFICATIONS -->
+  <h3>New Application Notifications</h3>
+
+  <p>
+    Total Applications:
+    <strong id="adminNewApplicationCount">0</strong>
+  </p>
+
+  <div id="adminApplicationNotificationsList">
+    No new applications.
+  </div>
+  <!-- ADMIN EMPLOYER NOTIFICATIONS -->
+<h3>New Employer Notifications</h3>
+
+<p>
+  Total Employers:
+  <strong id="adminNewEmployerCount">0</strong>
+</p>
+<button id="refreshAdminEmployerNotifications">
+  Refresh Employer Notifications
+</button>
+<div id="adminEmployerNotificationsList">
+  No new employer registrations.
+</div>
+
+  <!-- EMPLOYER VERIFICATION HISTORY -->
+  <hr>
+
+  <!-- EXPORT VERIFICATION HISTORY -->
+  <button id="exportVerificationHistory">
+    Export Verification History (CSV)
+  </button>
+
+  <h3 id="adminVerificationSection">Employer Verification History</h3>
+
+  <!-- EMPLOYER VERIFICATION STATISTICS -->
+  <hr>
+
+  <h3>Employer Verification Statistics</h3>
+
+  <p>
+    Total Verification Actions:
+    <strong id="totalVerificationActions">0</strong>
+  </p>
+
+  <p>
+    Employers Verified:
+    <strong id="totalEmployersVerified">0</strong>
+  </p>
+
+  <p>
+    Verification Removals:
+    <strong id="totalVerificationRemovals">0</strong>
+  </p>
+
+  <!-- VERIFICATION HISTORY SEARCH -->
+  <input
+    type="text"
+    id="verificationHistorySearch"
+    placeholder="Search company name..."
+  >
+
+  <!-- VERIFICATION HISTORY DATE FILTER -->
+  <p>Start Date:</p>
+  <input type="date" id="verificationHistoryStartDate">
+
+  <p>End Date:</p>
+  <input type="date" id="verificationHistoryEndDate">
+
+  <!-- VERIFICATION HISTORY ACTION FILTER -->
+  <select id="verificationHistoryFilter">
+    <option value="all">All Actions</option>
+    <option value="Employer Verified">Employer Verified</option>
+    <option value="Employer Verification Removed">
+      Employer Verification Removed
+    </option>
+  </select>
+
+  <button id="refreshEmployerVerificationHistory">
+    Refresh Verification History
+  </button>
+
+  <div id="employerVerificationHistoryList">
+    No verification history yet.
+  </div>
+
+  <!-- ADMIN JOB MANAGEMENT -->
+  <h2 id="adminJobManagement">Admin Dashboard</h2>
+  <h3>Pending Job Approvals</h3>
+
+  <div id="adminJobStats">
+    <p>Total Jobs: <span id="totalJobs">0</span></p>
+    <p>Pending Jobs: <span id="pendingJobs">0</span></p>
+    <p>Approved Jobs: <span id="approvedJobs">0</span></p>
+    <p>Rejected Jobs: <span id="rejectedJobs">0</span></p>
+  </div>
+
+  <div id="adminJobsList"></div>
+  
+<hr>
+
+<!-- ADMIN FREELANCE PROJECT MANAGEMENT -->
+
+<div class="admin-panel" id="adminFreelanceProjectManagement">
+
+  <h3>💼 Freelance Project Management</h3>
+
+  <p>Review and approve employer-submitted freelance projects.</p>
+
+  <div id="adminFreelanceProjectStats">
+
+    <p>
+      Total Projects:
+      <strong id="adminTotalFreelanceProjects">0</strong>
+    </p>
+
+    <p>
+      Pending:
+      <strong id="adminPendingFreelanceProjects">0</strong>
+    </p>
+
+    <p>
+      Approved:
+      <strong id="adminApprovedFreelanceProjects">0</strong>
+    </p>
+
+    <p>
+      Rejected:
+      <strong id="adminRejectedFreelanceProjects">0</strong>
+    </p>
+
+  </div>
+
+  <div id="adminFreelanceProjectsList"></div>
+
+  <button id="refreshAdminFreelanceProjects">
+    Refresh Freelance Projects
+  </button>
+
+</div>
+
+<!-- END ADMIN FREELANCE PROJECT MANAGEMENT -->
+
+<hr>
+
+
+<!-- ADMIN FREELANCE COMMISSION MANAGEMENT -->
+
+<div class="admin-panel" id="adminFreelanceCommissionManagement">
+
+  <h3>💰 Freelance Commission Management</h3>
+
+  <p>Track KaamKhoj commissions from completed freelance projects.</p>
+
+  <div class="admin-stats">
+
+    <p>Total Commission:
+      <strong id="adminTotalCommission">NPR 0</strong>
+    </p>
+
+    <p>Unpaid Commission:
+      <strong id="adminUnpaidCommission">NPR 0</strong>
+    </p>
+
+    <p>Paid Commission:
+      <strong id="adminPaidCommission">NPR 0</strong>
+    </p>
+
+    <p>Completed Projects:
+      <strong id="adminCommissionProjects">0</strong>
+    </p>
+
+<!-- ADMIN FREELANCE FINANCIAL OVERVIEW -->
+
+<div class="admin-panel" id="adminFreelanceFinancialOverview">
+
+  <h3>📊 Freelance Financial Overview</h3>
+
+  <p>Monitor KaamKhoj freelance financial performance.</p>
+
+  <div class="admin-stats">
+
+    <div class="stat-card">
+      <h4>Completed Projects</h4>
+      <strong id="financialCompletedProjects">0</strong>
+    </div>
+
+    <div class="stat-card">
+      <h4>Total Commission</h4>
+      <strong id="financialTotalCommission">NPR 0</strong>
+    </div>
+
+    <div class="stat-card">
+      <h4>Paid Commission</h4>
+      <strong id="financialPaidCommission">NPR 0</strong>
+    </div>
+
+    <div class="stat-card">
+      <h4>Unpaid Commission</h4>
+      <strong id="financialUnpaidCommission">NPR 0</strong>
+    </div>
+
+  </div>
+
+  <hr>
+
+  <h4>💱 Commission by Currency</h4>
+  <div id="financialCurrencyChart"></div>
+
+  <hr>
+
+  <h4>💰 Paid vs Unpaid Commission</h4>
+  <div id="financialPaymentChart"></div>
+
+  <hr>
+
+  <h4>📅 Monthly Commission Trends</h4>
+  <div id="financialMonthlyChart"></div>
+
+  <p id="financialOverviewMessage"></p>
+
+  <button type="button" id="refreshFinancialOverview">
+    Refresh Financial Overview
+  </button>
+
+</div>
+
+<!-- END ADMIN FREELANCE FINANCIAL OVERVIEW -->
+
+  </div>
+
+<!-- CURRENCY-WISE COMMISSION OVERVIEW -->
+<div class="admin-panel" id="currencyWiseCommissionOverview">
+
+  <h3>🌍 Currency-wise Commission Overview</h3>
+
+  <div class="admin-stats">
+
+    <h4>🇳🇵 NPR Commission</h4>
+    <p>Total: <strong id="commissionNPRTotal">NPR 0</strong></p>
+    <p>Unpaid: <strong id="commissionNPRUnpaid">NPR 0</strong></p>
+    <p>Paid: <strong id="commissionNPRPaid">NPR 0</strong></p>
+
+    <hr>
+
+    <h4>🇺🇸 USD Commission</h4>
+    <p>Total: <strong id="commissionUSDTotal">USD 0</strong></p>
+    <p>Unpaid: <strong id="commissionUSDUnpaid">USD 0</strong></p>
+    <p>Paid: <strong id="commissionUSDPaid">USD 0</strong></p>
+
+    <hr>
+
+    <h4>🟣 PI Commission</h4>
+    <p>Total: <strong id="commissionPITotal">PI 0</strong></p>
+    <p>Unpaid: <strong id="commissionPIUnpaid">PI 0</strong></p>
+    <p>Paid: <strong id="commissionPIPaid">PI 0</strong></p>
+
+  </div>
+</div>
+<!-- END CURRENCY-WISE COMMISSION OVERVIEW -->
+
+  <button type="button" id="refreshAdminCommissions">
+    Refresh Commission Records
+  </button>
+
+<button type="button" id="downloadCommissionReport">
+  📥 Download Commission Report (CSV)
+</button>
+<p id="commissionDownloadMessage"></p>
+
+  <hr>
+
+<!-- COMMISSION SEARCH AND CURRENCY FILTER -->
+
+<div class="admin-panel" id="commissionSearchPanel">
+
+  <h3>🔎 Search Commission Records</h3>
+
+  <input
+    type="text"
+    placeholder="Search Project ID, Proposal ID, Payment Reference, Freelancer ID or Employer ID"
+    placeholder="Search by Project ID or Proposal ID"
+  >
+
+  <label for="commissionCurrencyFilter">
+    Filter by Currency
+  </label>
+
+  <select id="commissionCurrencyFilter">
+    <option value="all">All Currencies</option>
+    <option value="NPR">NPR</option>
+    <option value="USD">USD</option>
+    <option value="PI">PI</option>
+  </select>
+
+</div>
+
+<!-- END COMMISSION SEARCH AND CURRENCY FILTER -->
+
+  <h3>🟠 Unpaid Commission Records</h3>
+
+  <div id="adminUnpaidCommissionsList">
+    <p>Unpaid commissions will appear here.</p>
+  </div>
+
+  <hr>
+
+  <h3>🟢 Paid Commission Records</h3>
+
+  <div id="adminPaidCommissionsList">
+    <p>Paid commissions will appear here.</p>
+  </div>
+
+  <div id="adminCommissionPaymentMessage"></div>
+
+<!-- COMMISSION PAYMENT CONFIRMATION PANEL -->
+<div id="commissionPaymentConfirmPanel" style="display:none; border:1px solid #ccc; padding:15px; margin:15px 0; border-radius:10px;">
+
+  <h3>💰 Confirm Commission Payment</h3>
+
+  <p id="commissionPaymentConfirmDetails"></p>
+
+  <button type="button" id="confirmCommissionPayment">
+    Confirm Payment
+  </button>
+
+  <button type="button" id="cancelCommissionPayment">
+    Cancel
+  </button>
+
+  <p id="commissionPaymentConfirmMessage"></p>
+
+</div>
+<!-- END COMMISSION PAYMENT CONFIRMATION PANEL -->
+
+  <hr>
+
+  <div class="admin-panel" id="adminCommissionPaymentHistory">
+
+    <h3>📜 Commission Payment History</h3>
+
+    <p>View recorded commission payments and their details.</p>
+
+    <div id="adminCommissionPaymentHistoryList">
+      <p>Payment history will appear here.</p>
+    </div>
+
+  </div>
+
+  <p id="adminCommissionMessage"></p>
+
+</div>
+
+<!-- END ADMIN FREELANCE COMMISSION MANAGEMENT -->
+
+<hr>
+
+
+  <!-- ADMIN APPLICATION STATISTICS -->
+  <h3>Application Statistics</h3>
+
+  <div id="adminApplicationStats">
+    <p>Total Applications: <span id="totalApplications">0</span></p>
+    <p>Pending Applications: <span id="pendingApplications">0</span></p>
+    <p>Under Review: <span id="underReviewApplications">0</span></p>
+    <p>Accepted: <span id="acceptedApplications">0</span></p>
+    <p>Rejected: <span id="rejectedApplications">0</span></p>
+  </div>
+
+  <!-- ADMIN APPLICATION MANAGEMENT -->
+  <h3 id="adminApplicationManagement">Manage Applications</h3>
+
+  <input type="text" id="adminApplicationSearch"
+    placeholder="Search by applicant, email, phone or job...">
+
+  <select id="adminApplicationFilter">
+    <option value="all">All Applications</option>
+    <option value="pending">Pending</option>
+    <option value="under_review">Under Review</option>
+    <option value="accepted">Accepted</option>
+    <option value="rejected">Rejected</option>
+  </select>
+
+  <button id="exportAdminApplications">
+  Export Applications (CSV)
+</button>
+
+<div id="adminApplicationsList"></div>
+  <hr>
+
+<!-- APPLICATION EXPORT HISTORY -->
+
+<h3>Application Export History</h3>
+  <button id="exportApplicationExportHistory">
+  Export Application Export History (CSV)
+</button>
+  <hr>
+
+<!-- APPLICATION EXPORT STATISTICS -->
+
+<h3>Application Export Statistics</h3>
+
+<p>
+  Total Exports:
+  <strong id="totalApplicationExports">0</strong>
+</p>
+
+<p>
+  Total Applications Exported:
+  <strong id="totalExportedApplications">0</strong>
+</p>
+
+<p>
+  Pending Exports:
+  <strong id="pendingApplicationExports">0</strong>
+</p>
+
+<p>
+  Accepted Exports:
+  <strong id="acceptedApplicationExports">0</strong>
+</p>
+
+<p>
+  Rejected Exports:
+  <strong id="rejectedApplicationExports">0</strong>
+</p>
+  <input
+  type="text"
+  id="applicationExportHistorySearch"
+  placeholder="Search export filename..."
+>
+
+<select id="applicationExportHistoryFilter">
+  <option value="all">All Export Statuses</option>
+  <option value="pending">Pending</option>
+  <option value="under_review">Under Review</option>
+  <option value="accepted">Accepted</option>
+  <option value="rejected">Rejected</option>
+</select>
+<label>Start Date:</label>
+<input
+  type="date"
+  id="applicationExportHistoryStartDate"
+>
+
+<label>End Date:</label>
+<input
+  type="date"
+  id="applicationExportHistoryEndDate"
+>
+<button id="refreshApplicationExportHistory">
+  Refresh Export History
+</button>
+
+<div id="applicationExportHistoryList">
+  No export history yet.
+</div>
+
+  <!-- ADMIN USER MANAGEMENT -->
+  <h3 id="adminUserManagement">Manage Registered Users</h3>
+
+  <input type="text" id="adminUserSearch"
+    placeholder="Search users by email or role...">
+
+  <div id="adminUserStats">
+    Total Users: <span id="totalUsers">0</span>
+  </div>
+
+  <div id="adminUsersList"></div>
+  
+<!-- ADMIN EMPLOYER MANAGEMENT -->
+
+<h3 id="adminEmployerManagement">Manage Employer Companies</h3>
+
+<input type="text" id="adminEmployerSearch"
+  placeholder="Search company, contact person or country...">
+
+<div id="adminEmployerStats">
+  Total Employers: <span id="totalEmployers">0</span>
+</div>
+
+<div id="adminEmployersList"></div>
+
+<!-- ADMIN CUSTOMER FEEDBACK MANAGEMENT -->
+
+<hr>
+
+<div class="admin-panel" id="adminFeedbackManagement">
+
+  <h3>💬 Customer Feedback Management</h3>
+
+  <p>Review feedback and suggestions submitted by KaamKhoj users.</p>
+
+  <div class="admin-stats">
+
+    <p>Total Feedback: <strong id="adminFeedbackTotal">0</strong></p>
+    <p>New: <strong id="adminFeedbackNew">0</strong></p>
+    <p>Reviewing: <strong id="adminFeedbackReviewing">0</strong></p>
+    <p>Resolved: <strong id="adminFeedbackResolved">0</strong></p>
+
+  </div>
+
+  <hr>
+
+  <label for="adminFeedbackFilter">Filter Feedback</label>
+
+  <select id="adminFeedbackFilter">
+    <option value="all">All Feedback</option>
+    <option value="new">New</option>
+    <option value="reviewing">Reviewing</option>
+    <option value="resolved">Resolved</option>
+  </select>
+
+  <button type="button" id="refreshAdminFeedback">
+    Refresh Feedback
+  </button>
+
+  <div id="adminFeedbackList">
+    Feedback records will appear here.
+  </div>
+
+  <p id="adminFeedbackMessage"></p>
+
+</div>
+
+<!-- END ADMIN CUSTOMER FEEDBACK MANAGEMENT -->
+
+</section>
+
+  <section class="welcome">
+    <h2 id="welcomeTitle">Find your next opportunity</h2>
+    <p id="welcomeText">
+      Explore jobs and freelance projects from around the world.
+    </p>
+  </section>
+
+  <section class="search-area">
+    <input id="searchInput"
+      type="search"
+      placeholder="Search jobs, skills or location">
+    <button id="searchButton">Search</button>
+  </section>
+
+  
+<nav class="tabs">
+
+  <button class="tab active" data-page="jobs">
+    💼 Jobs
+  </button>
+
+  <button class="tab" data-page="projects">
+    Freelance
+  </button>
+
+  <button class="tab" data-page="hire">
+    Hire
+  </button>
+
+  <button class="tab" data-page="dashboard">
+    📊 Dashboard
+  </button>
+
+  <button class="tab" data-page="profile">
+    Profile
+    <span
+      id="profileNotificationBadge"
+      style="display:none; background:red; color:white; padding:2px 7px; border-radius:50%; font-size:12px;"
+    >0</span>
+  </button>
+
+  <button class="tab" data-page="admin">
+    Admin
+  </button>
+
+</nav>
+
+    
+<!-- JOB SEEKER DASHBOARD PAGE -->
+<section id="dashboardPage" class="page hidden">
+
+  <div id="jobSeekerDashboard">
+
+    <h2>📊 My Dashboard</h2>
+    <p>Track your job search progress.</p>
+
+    <div class="dashboard-grid">
+
+      <div class="dashboard-card total-card">
+        <div class="dashboard-icon">📄</div>
+        <h3 id="dashboardTotalApplications">0</h3>
+        <p>Total Applications</p>
+      </div>
+
+      <div class="dashboard-card pending-card">
+        <div class="dashboard-icon">⏳</div>
+        <h3 id="dashboardPendingApplications">0</h3>
+        <p>Pending</p>
+      </div>
+
+      <div class="dashboard-card pending-card">
+        <div class="dashboard-icon">🔍</div>
+        <h3 id="dashboardUnderReviewApplications">0</h3>
+        <p>Under Review</p>
+      </div>
+
+      <div class="dashboard-card accepted-card">
+        <div class="dashboard-icon">✅</div>
+        <h3 id="dashboardAcceptedApplications">0</h3>
+        <p>Accepted</p>
+      </div>
+
+      <div class="dashboard-card rejected-card">
+        <div class="dashboard-icon">❌</div>
+        <h3 id="dashboardRejectedApplications">0</h3>
+        <p>Rejected</p>
+      </div>
+
+      <div class="dashboard-card favorite-card">
+        <div class="dashboard-icon">⭐</div>
+        <h3 id="dashboardFavoriteJobs">0</h3>
+        <p>My Favourite Jobs</p>
+      </div>
+
+<!-- APPLICATION STATUS CHARTS -->
+
+<div class="dashboard-card">
+  <h3>📊 Application Status Overview</h3>
+  <p>Your application progress by status.</p>
+
+  <div id="dashboardBarChart" class="dashboard-bar-chart"></div>
+</div>
+
+<div class="dashboard-card">
+  <h3>🥧 Application Status Distribution</h3>
+  <p>Percentage of your applications.</p>
+
+  <div id="dashboardPieChart" class="dashboard-pie-chart"></div>
+  <div id="dashboardPieLegend"></div>
+</div>
+
+<!-- END APPLICATION STATUS CHARTS -->
+
+    </div>
+
+  </div>
+
+</section>
+<!-- END JOB SEEKER DASHBOARD PAGE -->
+
+
+<section id="jobsPage" class="page">
+  <h2>Latest job opportunities</h2>
+
+  <!-- CATEGORY FILTER -->
+  <select id="jobCategoryFilter">
+    <option value="All">All Categories</option>
+    <option value="IT & Software">IT & Software</option>
+    <option value="Design">Design</option>
+    <option value="Marketing">Marketing</option>
+    <option value="Business">Business</option>
+  </select>
+
+  <!-- JOB TYPE FILTER -->
+  <select id="jobTypeFilter">
+    <option value="All">All Job Types</option>
+    <option value="Full-time">Full-time</option>
+    <option value="Part-time">Part-time</option>
+    <option value="Remote">Remote</option>
+    <option value="Freelance">Freelance</option>
+  </select>
+
+  <!-- JOB LIST -->
+  <div id="jobsList" class="listing-list"></div>
+
+  <!-- APPLICATION FORM -->
+  <div id="applicationForm" class="form hidden">
+    <h2>Apply for Job</h2>
+
+    <p id="selectedJobTitle"></p>
+
+    <label>Full name</label>
+    <input id="applicantName" type="text" placeholder="Enter your full name">
+
+    <label>Phone number</label>
+    <input id="applicantPhone" type="tel" placeholder="Enter your phone number">
+
+    <label>CV / Portfolio link</label>
+    <input id="applicantCV" type="url" placeholder="Paste your CV or portfolio link">
+
+    <label>Your skills</label>
+    <input id="applicantSkills" placeholder="Example: Python, Web Design">
+
+    <label>Your education</label>
+    <input id="applicantEducation" placeholder="Enter your education">
+
+    <label>Your work experience</label>
+    <input id="applicantExperience" placeholder="Describe your experience">
+
+    <label>Your location</label>
+    <input id="applicantLocation" placeholder="City, Country">
+
+    <label>Email address</label>
+    <input id="applicantEmail" type="email" placeholder="Enter your email">
+
+    <label>Cover message</label>
+    <textarea id="applicantMessage" placeholder="Tell the employer why you are suitable"></textarea>
+
+    <button id="submitApplication" type="button">Submit Application</button>
+
+    <p id="applicationMessage"></p>
+  </div>
+
+  <!-- PUBLIC CURRENCY CONVERTER -->
+  <div class="job-card" id="publicCurrencyConverter">
+
+    <h3>Currency Converter</h3>
+    <p>Convert between NPR, USD and PI.</p>
+
+    <label for="converterAmount">Enter Amount</label>
+    <input type="number" id="converterAmount" placeholder="Enter amount" min="0" step="any">
+
+    <label for="converterFrom">From Currency</label>
+    <select id="converterFrom">
+      <option value="NPR">NPR - Nepalese Rupee</option>
+      <option value="USD">USD - US Dollar</option>
+      <option value="PI">PI - Pi Network</option>
+    </select>
+
+    <label for="converterTo">To Currency</label>
+    <select id="converterTo">
+      <option value="USD">USD - US Dollar</option>
+      <option value="NPR">NPR - Nepalese Rupee</option>
+      <option value="PI">PI - Pi Network</option>
+    </select>
+
+    <button id="convertCurrencyButton">Convert</button>
+    <button id="copyConversionResult">Copy Conversion Result</button>
+    <button id="printConversionResult">Print Conversion Result</button>
+    <button id="swapCurrenciesButton">Swap Currencies ⇄</button>
+    <button id="clearConverterButton">Clear Amount</button>
+    <button id="refreshCurrencyRates">Refresh Live Rates</button>
+
+    <p id="currencyConversionResult">Your conversion result will appear here.</p>
+
+    <p id="currencyRateExplanation">Exchange rate details will appear here.</p>
+
+    <p id="conversionDateTime">Conversion time will appear here.</p>
+
+    <p style="font-size:13px; color:#666;">
+      Note: PI conversion uses an estimated market price from
+      CoinGecko. It is not an official or guaranteed Pi Network
+      exchange rate. Cryptocurrency prices can change.
+      NPR rates are based on Nepal Rastra Bank data.
+    </p>
+
+    <p id="currencyRateInformation">Loading live exchange rates...</p>
+
+    <div class="job-card" id="liveCurrencyRateSummary">
+      <h3>Current Live Exchange Rates</h3>
+      <p id="liveUsdNprSummary">USD/NPR: Loading...</p>
+      <p id="livePiUsdSummary">PI/USD: Loading...</p>
+      <p id="livePiNprSummary">PI/NPR: Loading...</p>
+      <p id="liveRatesUpdatedAt">Last updated: Loading...</p>
+    </div>
+
+    <!-- CURRENCY CONVERSION HISTORY -->
+    <hr>
+
+    <h3>Recent Conversion History</h3>
+
+    <button id="exportCurrencyHistory">Export Conversion History</button>
+    <button id="copyCurrencyHistory">Copy Conversion History</button>
+    <button id="clearCurrencyHistory">Clear Conversion History</button>
+
+    <div id="currencyConversionHistory">
+      No conversion history yet.
+    </div>
+
+    <!-- CURRENCY RATE ALERTS -->
+    <hr>
+
+    <h3>Currency Rate Alerts</h3>
+
+    <label for="alertCurrencyPair">Select Currency Rate</label>
+    <select id="alertCurrencyPair">
+      <option value="USD_NPR">USD to NPR</option>
+      <option value="PI_USD">PI to USD</option>
+      <option value="PI_NPR">PI to NPR</option>
+    </select>
+
+    <label for="alertDirection">Alert Condition</label>
+    <select id="alertDirection">
+      <option value="above">When rate rises to or above target</option>
+      <option value="below">When rate falls to or below target</option>
+    </select>
+
+    <label for="alertTargetRate">Target Exchange Rate</label>
+    <input type="number" id="alertTargetRate" placeholder="Enter target rate" min="0" step="any">
+
+    <button id="addCurrencyAlert">Set Rate Alert</button>
+
+    <div id="currencyAlertMessage">
+      No rate alert set yet.
+    </div>
+
+    <div id="currencyAlertList"></div>
+
+    <!-- BROWSER NOTIFICATIONS -->
+    <hr>
+
+    <h3>Browser Notifications</h3>
+
+    <p>Receive notifications when your currency target is reached.</p>
+
+    <button id="enableCurrencyNotifications">
+      Enable Notifications
+    </button>
+
+    <p id="currencyNotificationStatus">
+      Notifications are not enabled.
+    </p>
+
+    <!-- CURRENCY ALERT NOTIFICATION HISTORY -->
+    <hr>
+
+    <h3>Alert Notification History</h3>
+
+    <button id="copyCurrencyNotificationHistory">
+      Copy Alert History
+    </button>
+
+    <button id="exportCurrencyNotificationHistory">
+      Export Alert History
+    </button>
+
+    <button id="clearCurrencyNotificationHistory">
+      Clear Notification History
+    </button>
+
+    <div id="currencyNotificationHistory">
+      No notification history yet.
+    </div>
+
+  </div>
+  <!-- END PUBLIC CURRENCY CONVERTER -->
+
+</section>
+
+
+  <section id="projectsPage" class="page hidden">
+  <h2>Freelance projects</h2>
+
+  
+<!-- FREELANCE PROJECT SEARCH -->
+<div class="freelance-search">
+  <h3>🔎 Find Freelance Projects</h3>
+
+  <input
+  type="search"
+  id="freelanceProjectSearch"
+  placeholder="Search by project title or skills..."
+>
+<button type="button" id="clearFreelanceSearch">
+  Clear Search
+</button>
+
+  <p id="freelanceSearchMessage"></p>
+</div>
+<!-- END FREELANCE PROJECT SEARCH -->
+<!-- FREELANCE PROJECT CATEGORY FILTER -->
+<label for="freelanceProjectCategory">
+  Filter Projects by Category
+</label>
+
+<select id="freelanceProjectCategory">
+  <option value="all">All Categories</option>
+  <option value="Logo Design">Logo Design</option>
+  <option value="Web Development">Web Development</option>
+  <option value="Graphic Design">Graphic Design</option>
+  <option value="App Development">App Development</option>
+  <option value="Other">Other</option>
+</select>
+<!-- END FREELANCE PROJECT CATEGORY FILTER -->
+<div id="projectsList" class="listing-list"></div>
+
+
+  <!-- FREELANCE PROPOSAL FORM -->
+  <div id="freelanceProposalForm" class="proposal-form hidden">
+
+    <h3>Submit Your Proposal</h3>
+
+    <label>Proposal Message</label>
+    <textarea
+      id="proposalMessage"
+      placeholder="Explain how you will complete this project..."
+      required
+    ></textarea>
+
+    <label>Choose Your Budget Currency</label>
+    <select id="proposalCurrency">
+      <option value="NPR">NPR - Nepalese Rupee</option>
+      <option value="USD">USD - US Dollar</option>
+      <option value="PI">PI - Pi Network</option>
+    </select>
+
+    <label>Your Proposed Budget</label>
+    <input
+      type="number"
+      id="proposalBudget"
+      min="0.000001"
+      step="any"
+      placeholder="Enter your price"
+      required
+    >
+
+    <label>Delivery Time (Days)</label>
+    <input
+      type="number"
+      id="proposalDeliveryDays"
+      min="1"
+      step="1"
+      placeholder="Enter number of days"
+      required
+    >
+
+    <button type="button" id="submitFreelanceProposal">
+      Submit Proposal
+    </button>
+
+  </div>
+  <!-- END FREELANCE PROPOSAL FORM -->
+
+</section>
+
+  
+<section id="hirePage" class="page hidden">
+
+  <h2>For employers</h2>
+
+  <!-- EMPLOYER DASHBOARD OVERVIEW -->
+
+  <div id="employerDashboardOverview">
+
+    <h2>📊 Employer Dashboard</h2>
+    <p>Track your jobs and recruitment progress.</p>
+
+    <div class="dashboard-grid">
+
+      <div class="dashboard-card total-card">
+        <div class="dashboard-icon">💼</div>
+        <h3 id="employerTotalJobs">0</h3>
+        <p>Total Jobs Posted</p>
+      </div>
+
+      <div class="dashboard-card accepted-card">
+        <div class="dashboard-icon">✅</div>
+        <h3 id="employerApprovedJobs">0</h3>
+        <p>Approved Jobs</p>
+      </div>
+
+      <div class="dashboard-card pending-card">
+        <div class="dashboard-icon">⏳</div>
+        <h3 id="employerPendingJobs">0</h3>
+        <p>Pending Approval</p>
+      </div>
+
+      <div class="dashboard-card total-card">
+        <div class="dashboard-icon">📨</div>
+        <h3 id="employerTotalApplications">0</h3>
+        <p>Applications Received</p>
+      </div>
+
+      <div class="dashboard-card pending-card">
+        <div class="dashboard-icon">🔍</div>
+        <h3 id="employerUnderReview">0</h3>
+        <p>Under Review</p>
+      </div>
+
+      <div class="dashboard-card accepted-card">
+        <div class="dashboard-icon">🌟</div>
+        <h3 id="employerAcceptedApplications">0</h3>
+        <p>Accepted Applicants</p>
+      </div>
+
+    </div>
+
+    <div class="dashboard-card">
+      <h3>📊 Job Posting Overview</h3>
+      <p>Track the status of your posted jobs.</p>
+      <div id="employerJobBarChart" class="dashboard-bar-chart"></div>
+    </div>
+
+    <div class="dashboard-card">
+      <h3>🥧 Application Status Distribution</h3>
+      <p>See the progress of applications you received.</p>
+
+      <div id="employerApplicationPieChart"
+           class="dashboard-pie-chart"></div>
+
+      <div id="employerApplicationPieLegend"></div>
+    </div>
+
+  </div>
+
+  <!-- END EMPLOYER DASHBOARD OVERVIEW -->
+
+
+  <!-- COMPANY PROFILE AND REGISTRATION -->
+
+  <details class="hire-nav-card hire-card-profile">
+
+    <summary>🏢 Company Profile & Employer Registration</summary>
+
+    <div class="hire-card-content">
+
+      <div class="employer-profile">
+
+        <h3>My Company Profile</h3>
+
+        <label>Company name</label>
+        <input id="editCompanyName" placeholder="Company name">
+
+        <label>Contact person</label>
+        <input id="editContactName" placeholder="Contact person">
+
+        <label>Phone number</label>
+        <input id="editEmployerPhone" type="tel" placeholder="Phone number">
+
+        <label>Country</label>
+        <input id="editCompanyCountry" placeholder="Country">
+
+        <button id="saveEmployerProfile">Save Company Profile</button>
+
+        <p id="employerProfileMessage"></p>
+
+      </div>
+
+      <hr>
+
+      <h3>Register your company</h3>
+      <p>Register your company and find talented people.</p>
+
+      <button id="registerButton">Register as an employer</button>
+
+      <div id="employerForm" class="form hidden">
+
+        <label>Company name</label>
+        <input id="companyName" placeholder="Your company name">
+
+        <label>Contact person</label>
+        <input id="contactName" placeholder="Your name">
+
+        <label>Your phone number</label>
+        <input id="employerPhone" type="tel"
+               placeholder="Enter your phone number">
+
+        <label>Country</label>
+        <input id="companyCountry" placeholder="Country">
+
+        <button id="submitEmployer">Submit registration</button>
+
+        <p id="employerMessage"></p>
+
+      </div>
+
+    </div>
+
+  </details>
+
+
+  <!-- POST A NEW JOB -->
+
+  <details class="hire-nav-card hire-card-job">
+
+    <summary>💼 Post a New Job</summary>
+
+    <div class="hire-card-content">
+
+      <div class="job-posting">
+
+        <h3>Post a New Job</h3>
+
+        <label>Job title</label>
+        <input id="newJobTitle" placeholder="Example: Web Developer">
+
+        <label>Company name</label>
+        <input id="newJobCompany" placeholder="Company name">
+
+        <label>Job location</label>
+        <input id="newJobLocation" placeholder="City, Country">
+
+        <label>Salary</label>
+        <input id="newJobSalary" placeholder="Example: 30,000">
+
+        <label>Salary Currency</label>
+        <select id="newJobCurrency">
+          <option value="NPR">NPR - Nepalese Rupee</option>
+          <option value="USD">USD - US Dollar</option>
+          <option value="PI">PI - Pi Network</option>
+        </select>
+
+        <label>Salary Period</label>
+        <select id="newJobSalaryPeriod">
+          <option value="Hourly">Per Hour</option>
+          <option value="Daily">Per Day</option>
+          <option value="Weekly">Per Week</option>
+          <option value="Monthly" selected>Per Month</option>
+          <option value="Yearly">Per Year</option>
+          <option value="Fixed">Fixed Project Price</option>
+        </select>
+
+        <label>Job description</label>
+        <textarea id="newJobDescription"
+                  placeholder="Describe the job"></textarea>
+
+        <label>Job type</label>
+        <select id="newJobType">
+          <option value="Full-time">Full-time</option>
+          <option value="Part-time">Part-time</option>
+          <option value="Remote">Remote</option>
+          <option value="Freelance">Freelance</option>
+        </select>
+
+        <label>Job category</label>
+        <select id="newJobCategory">
+          <option value="IT & Software">IT & Software</option>
+          <option value="Design">Design</option>
+          <option value="Marketing">Marketing</option>
+          <option value="Accounting">Accounting</option>
+          <option value="Teaching">Teaching</option>
+          <option value="Sales">Sales</option>
+          <option value="Customer Service">Customer Service</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <button id="postNewJob">Submit Job for Approval</button>
+
+        <p id="jobPostMessage"></p>
+
+      </div>
+
+    </div>
+
+  </details>
+
+
+  <!-- POST A FREELANCE PROJECT -->
+
+  <details class="hire-nav-card hire-card-project">
+
+    <summary>🚀 Post a Freelance Project</summary>
+
+    <div class="hire-card-content">
+
+      <div class="job-posting" id="freelanceProjectPosting">
+
+        <h3>💼 Post a Freelance Project</h3>
+
+        <p>Find skilled freelancers for your business projects.</p>
+
+        <label>Project Title</label>
+        <input id="freelanceProjectTitle"
+               placeholder="Example: Build a Business Website">
+
+        <label>Project Category</label>
+        <select id="freelanceProjectCategoryInput">
+          <option value="Logo Design">Logo Design</option>
+          <option value="Web Development">Web Development</option>
+          <option value="Graphic Design">Graphic Design</option>
+          <option value="App Development">App Development</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <label>Project Description</label>
+        <textarea id="freelanceProjectDescription"
+                  rows="4"
+                  placeholder="Describe the work you need completed..."></textarea>
+
+        <label>Required Skills</label>
+        <input id="freelanceProjectSkills"
+               placeholder="Example: HTML, CSS, JavaScript">
+
+        <label>Project Budget</label>
+        <input id="freelanceProjectBudget"
+               type="number"
+               min="0.000001"
+               step="any"
+               placeholder="Enter your budget">
+
+        <label>Budget Currency</label>
+        <select id="freelanceProjectCurrency">
+          <option value="NPR">NPR - Nepalese Rupee</option>
+          <option value="USD">USD - US Dollar</option>
+          <option value="PI">PI - Pi Network</option>
+        </select>
+
+        <label>Delivery Deadline (Days)</label>
+        <input id="freelanceProjectDeadline"
+               type="number"
+               min="1"
+               step="1"
+               placeholder="Example: 15">
+
+        <button id="submitFreelanceProject">
+          Submit Project for Approval
+        </button>
+
+        <p id="freelanceProjectMessage"></p>
+
+      </div>
+
+    </div>
+
+  </details>
+
+
+  <!-- RECEIVED FREELANCE PROPOSALS -->
+
+  <details class="hire-nav-card hire-card-proposals">
+
+    <summary>📩 Received Freelance Proposals</summary>
+
+    <div class="hire-card-content">
+
+      <div class="job-posting" id="employerFreelanceProposals">
+
+        <h3>📩 Received Freelance Proposals</h3>
+
+        <p>View proposals submitted by freelancers for your projects.</p>
+
+        <button id="viewEmployerFreelanceProposals">
+          View Received Proposals
+        </button>
+
+        <div id="employerFreelanceProposalsList"></div>
+
+        <p id="employerFreelanceProposalsMessage"></p>
+
+      </div>
+
+    </div>
+
+  </details>
+
+
+  <!-- MY POSTED FREELANCE PROJECTS -->
+
+  <details class="hire-nav-card hire-card-myprojects">
+
+    <summary>📁 My Posted Freelance Projects</summary>
+
+    <div class="hire-card-content">
+
+      <div class="job-posting" id="myPostedFreelanceProjects">
+
+        <h3>📁 My Posted Freelance Projects</h3>
+
+        <p>Track your freelance projects and their progress.</p>
+
+        <button id="viewMyFreelanceProjects">
+          View My Posted Projects
+        </button>
+
+        <div id="myFreelanceProjectsList"></div>
+
+        <div id="freelanceProjectProgressInfo">
+
+          <h4>📊 Freelance Project Progress</h4>
+
+          <p>Track the current status of your freelance projects.</p>
+
+          <div class="project-progress-guide">
+            <p>🟡 Pending Approval</p>
+            <p>🟢 Approved</p>
+            <p>🔵 In Progress</p>
+            <p>✅ Completed</p>
+          </div>
+
+        </div>
+
+        <p id="myFreelanceProjectsMessage"></p>
+
+      </div>
+
+    </div>
+
+  </details>
+
+
+  <!-- EMPLOYER JOBS, NOTIFICATIONS AND APPLICATIONS -->
+
+  <div class="employer-dashboard">
+
+
+    <!-- MY POSTED JOBS -->
+
+    <details class="hire-nav-card hire-card-myjobs">
+
+      <summary>📋 My Posted Jobs</summary>
+
+      <div class="hire-card-content">
+
+        <h3>My Posted Jobs</h3>
+
+        <button id="viewPostedJobs">View My Posted Jobs</button>
+
+        <div id="postedJobsList"></div>
+
+      </div>
+
+    </details>
+
+
+    <!-- EMPLOYER NOTIFICATIONS -->
+
+    <details class="hire-nav-card hire-card-notifications">
+
+      <summary>🔔 Notifications</summary>
+
+      <div class="hire-card-content">
+
+        <div class="employer-notifications">
+
+          <h3>Notifications</h3>
+
+          <p>
+            New notifications:
+            <span id="notificationCount">0</span>
+          </p>
+
+          <button id="viewNotifications">View Notifications</button>
+
+          <button id="clearNotifications">
+            Clear All Notifications
+          </button>
+
+          <div id="notificationList"></div>
+
+        </div>
+
+      </div>
+
+    </details>
+
+
+    <!-- APPLICATIONS RECEIVED -->
+
+    <details class="hire-nav-card hire-card-applications">
+
+      <summary>👥 Applications Received</summary>
+
+      <div class="hire-card-content">
+
+        <h3>Applications Received</h3>
+
+        <div class="application-stats">
+
+          <p>Pending: <span id="pendingCount">0</span></p>
+          <p>Accepted: <span id="acceptedCount">0</span></p>
+          <p>Rejected: <span id="rejectedCount">0</span></p>
+
+        </div>
+
+        <button id="viewReceivedApplications">View Applicants</button>
+
+        <label>Search applicants:</label>
+
+        <input
+          type="text"
+          id="applicationSearch"
+          placeholder="Search by name, job title, phone or email"
+        >
+
+        <label>Filter applications:</label>
+
+        <select id="applicationFilter">
+          <option value="All">All Applications</option>
+          <option value="Pending">Pending</option>
+          <option value="Under Review">Under Review</option>
+          <option value="Accepted">Accepted</option>
+          <option value="Rejected">Rejected</option>
+        </select>
+
+        <div id="receivedApplicationsList"></div>
+
+      </div>
+
+    </details>
+
+  </div>
+
+</section>
+
+
+<section id="profilePage" class="page hidden">
+      
+<!-- END JOB SEEKER DASHBOARD -->
+
+<!-- PROFILE PHOTO UPLOAD -->
+<div id="profilePhotoSection">
+
+  <h3>My Profile Photo</h3>
+
+  <img
+    id="profilePhotoPreview"
+    src=""
+    alt="Profile Photo"
+    width="120"
+    height="120"
+    style="display:none; border-radius:50%; object-fit:cover;"
+  >
+
+  <p>Choose your profile photo:</p>
+
+  <input
+    type="file"
+    id="profilePhotoInput"
+    accept="image/*"
+  >
+
+  <button id="uploadProfilePhoto">
+    Upload Profile Photo
+  </button>
+
+  <p id="profilePhotoMessage"></p>
+
+</div>
+
+<hr>
+
+<!-- PROFILE COMPLETION INDICATOR -->
+<div id="profileCompletionSection">
+
+  <h3>Profile Completion</h3>
+
+  <p>
+    <strong id="profileCompletionPercent">0%</strong>
+    Complete
+  </p>
+
+  <progress
+    id="profileCompletionBar"
+    value="0"
+    max="100"
+    style="width: 100%;"
+  ></progress>
+
+  <p id="profileCompletionMessage">
+    Complete your profile to improve your job opportunities.
+  </p>
+
+</div>
+
+<hr>
+
+<h2>My profile</h2>
+<p>Create your profile to prepare for job applications.</p>
+
+<label>Your name</label>
+<input id="userName" placeholder="Enter your name">
+
+<label>Your phone number</label>
+<input id="userPhone" type="tel" placeholder="Enter your phone number">
+
+<label>Your email address</label>
+<input id="userEmail" type="email" placeholder="Enter your email address">
+
+<label>Account password</label>
+<input
+  id="userPassword"
+  type="password"
+  placeholder="Enter your password"
+  minlength="8"
+  autocomplete="current-password"
+>
+
+<label>CV or Portfolio link</label>
+<input id="userCV" type="url" placeholder="Paste your CV or portfolio link">
+
+<label>Your skills</label>
+<input id="userSkills" placeholder="Example: Python, design">
+
+<label>Your location</label>
+<input id="userLocation" placeholder="City, Country">
+
+<label>Your education</label>
+<input id="userEducation" placeholder="Your education">
+
+<label>Work experience</label>
+<input id="userExperience" placeholder="Your experience">
+
+<label>Preferred job type</label>
+<select id="jobType">
+  <option value="Full-time">Full-time</option>
+  <option value="Part-time">Part-time</option>
+  <option value="Remote">Remote</option>
+  <option value="Freelance">Freelance</option>
+</select>
+
+<button id="registerAccount">Create Account</button>
+<button id="loginAccount">Login</button>
+<button id="logoutAccount">Logout</button>
+<button id="saveProfile">Update My Profile</button>
+
+<!-- FREELANCER PORTFOLIO -->
+<hr>
+
+<div id="freelancerPortfolioSection">
+
+  <h3>💼 My Freelancer Portfolio</h3>
+
+  <p>Add examples of your previous work to help employers understand your skills.</p>
+
+  <label>Project Title</label>
+  <input
+    type="text"
+    id="portfolioTitle"
+    placeholder="Example: Business Website Design"
+  >
+
+  <label>Project Description</label>
+  <textarea
+    id="portfolioDescription"
+    placeholder="Describe the project you completed..."
+  ></textarea>
+
+  <label>Skills Used</label>
+  <input
+    type="text"
+    id="portfolioSkills"
+    placeholder="Example: HTML, CSS, JavaScript"
+  >
+
+  <label>Project Link (Optional)</label>
+  <input
+    type="url"
+    id="portfolioLink"
+    placeholder="Paste your project link"
+  >
+
+  <label for="portfolioPhoto">📷 Portfolio Project Photo</label>
+  <input
+    type="file"
+    id="portfolioPhoto"
+    accept="image/jpeg,image/png,image/webp"
+  >
+
+  <p>Maximum photo size: 5 MB. Supported formats: JPG, PNG and WebP.</p>
+
+  <img
+    id="portfolioPhotoPreview"
+    style="display:none; max-width:200px; border-radius:10px;"
+    alt="Portfolio photo preview"
+  >
+
+  <button type="button" id="addPortfolioProject">
+    Add Portfolio Project
+  </button>
+
+  <p id="portfolioMessage"></p>
+
+  <h3>My Portfolio Projects</h3>
+
+  <!-- EDIT PORTFOLIO FORM -->
+
+  <!-- DELETE PORTFOLIO CONFIRMATION -->
+  <div id="deletePortfolioConfirm" class="job-posting hidden">
+
+    <h3>🗑️ Delete Portfolio Project?</h3>
+
+    <p>Are you sure you want to permanently delete this portfolio project?</p>
+
+    <button type="button" id="confirmDeletePortfolio">
+      Yes, Delete
+    </button>
+
+    <button type="button" id="cancelDeletePortfolio">
+      Cancel
+    </button>
+
+  </div>
+  <!-- END DELETE PORTFOLIO CONFIRMATION -->
+
+  <div id="editPortfolioForm" class="job-posting hidden">
+
+    <h3>✏️ Edit Portfolio Project</h3>
+
+    <label>Project Title</label>
+    <input type="text" id="editPortfolioTitle">
+
+    <label>Project Description</label>
+    <textarea id="editPortfolioDescription"></textarea>
+
+    <label>Skills Used</label>
+    <input type="text" id="editPortfolioSkills">
+
+    <label>Project Link</label>
+    <input type="url" id="editPortfolioLink">
+
+    <label>📷 Replace Portfolio Project Photo</label>
+    <input
+      type="file"
+      id="editPortfolioPhoto"
+      accept="image/jpeg,image/png,image/webp"
+    >
+
+    <p>Maximum photo size: 5 MB. JPG, PNG and WebP supported.</p>
+
+    <button type="button" id="savePortfolioChanges">
+      Save Changes
+    </button>
+
+    <button type="button" id="cancelPortfolioEdit">
+      Cancel
+    </button>
+
+  </div>
+  <!-- END EDIT PORTFOLIO FORM -->
+
+  <div id="myPortfolioList"></div>
+
+</div>
+
+<hr>
+<!-- END FREELANCER PORTFOLIO -->
+
+<p id="profileMessage"></p>
+
+<!-- MY FAVOURITE JOBS -->
+<div id="myFavoriteJobsSection">
+
+  <hr>
+
+  <h3>⭐ My Favourite Jobs</h3>
+
+  <p>View and manage your saved jobs here.</p>
+
+  <button id="viewFavoriteJobs">
+    View My Favourite Jobs
+  </button>
+
+  <div id="myFavoriteJobsList"></div>
+
+  <p id="favoriteJobsMessage"></p>
+
+</div>
+
+<hr>
+
+<!-- RECENTLY VIEWED JOBS -->
+<div id="recentlyViewedJobsSection">
+
+  <hr>
+
+  <h3>🕒 Recently Viewed Jobs</h3>
+
+  <p>Return to jobs you viewed recently.</p>
+
+  <button id="viewRecentlyViewedJobs">
+    View Recently Viewed Jobs
+  </button>
+
+  <div id="recentlyViewedJobsList"></div>
+
+  <p id="recentlyViewedJobsMessage"></p>
+
+</div>
+
+<hr>
+
+<!-- JOB SEEKER NOTIFICATIONS -->
+
+<hr>
+
+<!-- MY APPLICATIONS -->
+<div class="my-applications">
+
+  <h3>My Applications</h3>
+
+  <button id="viewApplications">View My Applications</button>
+
+  <label for="applicationStatusFilter">
+    Filter applications by status:
+  </label>
+
+  <select id="applicationStatusFilter">
+    <option value="All">All Applications</option>
+    <option value="Pending">Pending</option>
+    <option value="Under Review">Under Review</option>
+    <option value="Accepted">Accepted</option>
+    <option value="Rejected">Rejected</option>
+  </select>
+
+  <button id="refreshMyApplications">
+    Refresh Applications
+  </button>
+
+  <div id="applicationsList"></div>
+
+</div>
+
+<!-- MY FREELANCE PROPOSALS -->
+<hr>
+
+<div id="myFreelanceProposalsSection">
+
+  <h3>💼 My Freelance Proposals</h3>
+
+  <p>View and track your submitted freelance proposals.</p>
+
+  <button id="viewFreelanceProposals">
+    View My Freelance Proposals
+  </button>
+
+  <button id="refreshFreelanceProposals">
+    Refresh Proposals
+  </button>
+
+  <div id="freelanceProposalsList"></div>
+
+  <p id="freelanceProposalsMessage"></p>
+
+</div>
+
+<hr>
+
+<h3>My Application Notifications</h3>
+
+<p>
+  Application Updates:
+  <strong id="jobSeekerNotificationCount">0</strong>
+</p>
+
+<button id="refreshJobSeekerNotifications">
+  Refresh Notifications
+</button>
+
+<button id="markJobSeekerNotificationsRead">
+  Mark All as Read
+</button>
+
+<div id="jobSeekerNotificationsList">
+  No application updates yet.
+</div>
+
+<!-- CUSTOMER FEEDBACK SECTION -->
+<hr>
+
+<div id="customerFeedbackSection">
+
+  <h3>💬 Share Your Feedback</h3>
+
+  <p>
+    Help us improve KaamKhoj Jobs.
+    Tell us about your experience, problems, or suggestions.
+  </p>
+
+  <label for="feedbackRating">Your Rating (Optional)</label>
+
+  <select id="feedbackRating">
+    <option value="">No rating</option>
+    <option value="5">⭐⭐⭐⭐⭐ - Excellent</option>
+    <option value="4">⭐⭐⭐⭐ - Very Good</option>
+    <option value="3">⭐⭐⭐ - Good</option>
+    <option value="2">⭐⭐ - Fair</option>
+    <option value="1">⭐ - Poor</option>
+  </select>
+
+  <label for="feedbackCategory">Feedback Category</label>
+
+  <select id="feedbackCategory">
+    <option value="problem">Report a Problem</option>
+    <option value="suggestion">Suggest an Improvement</option>
+    <option value="experience">Share My Experience</option>
+    <option value="other">Other</option>
+  </select>
+
+  <label for="feedbackMessage">Your Feedback</label>
+
+  <textarea
+    id="feedbackMessage"
+    rows="5"
+    maxlength="3000"
+    placeholder="Write your feedback here (minimum 5 characters)..."
+  ></textarea>
+
+  <button type="button" id="submitCustomerFeedback">
+    Submit Feedback
+  </button>
+
+  <p id="customerFeedbackMessage"></p>
+
+  <hr>
+
+  <h3>My Previous Feedback</h3>
+
+  <button type="button" id="refreshMyFeedback">
+    Refresh My Feedback
+  </button>
+
+  <div id="myFeedbackList">
+    Your submitted feedback will appear here.
+  </div>
+
+</div>
+<!-- END CUSTOMER FEEDBACK SECTION -->
+
+</section>
+
+<footer>
+  <p>KaamKhoj Jobs © 2026</p>
+  <p>Find work. Build your future.</p>
+
+  <div class="footer-links">
+    <a href="privacy.html">Privacy Policy</a>
+    <span>|</span>
+    <a href="terms.html">Terms and Conditions</a>
+    <span>|</span>
+    <a href="security.html">Security Policy</a>
+  </div>
+
+  <p>
+    Contact:
+    <a href="mailto:kaamkhojjobs@gmail.com">
+      kaamkhojjobs@gmail.com
+    </a>
+  </p>
+</footer>
+
+<!-- ADMIN BACKUP CONFIRMATION POPUP -->
+<div id="backupConfirmPopup" class="hidden">
+  <div class="job-card">
+    <h3>Download Admin Backup</h3>
+    <p>Do you want to download the KaamKhoj Admin Backup?</p>
+    <button id="confirmBackupYes">OK</button>
+    <button id="confirmBackupNo">Cancel</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+</body>
+</html>
+  
+

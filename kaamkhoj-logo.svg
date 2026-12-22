@@ -1,0 +1,39 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240">
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2459a6"/>
+      <stop offset="100%" stop-color="#102d62"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffc247"/>
+      <stop offset="100%" stop-color="#f28a19"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="240" rx="28" fill="#ffffff"/>
+
+  <path d="M45 35 Q45 20 62 20 H205 Q220 20 220 38 V202 Q220 220 202 220 H62 Q45 220 45 202 Z"
+        fill="#f1f5fc"/>
+
+  <path d="M82 178 V62 H116 V111 L162 62 H204 L151 119 L208 178 H164 L116 128 V178 Z"
+        fill="url(#blue)"/>
+
+  <path d="M158 145 Q176 125 190 112 Q207 96 217 108 Q225 117 213 130 L183 165"
+        fill="none" stroke="url(#orange)" stroke-width="13" stroke-linecap="round"/>
+
+  <circle cx="205" cy="75" r="12" fill="#f5a623"/>
+  <path d="M205 49 L209 66 L226 70 L209 75 L205 92 L200 75 L184 70 L200 66 Z"
+        fill="#f5a623"/>
+
+  <text x="255" y="111" font-family="Arial, sans-serif"
+        font-size="67" font-weight="800" fill="#173f85">KaamKhoj</text>
+
+  <text x="260" y="157" font-family="Arial, sans-serif"
+        font-size="34" font-weight="700" fill="#f29a20">JOBS</text>
+
+  <path d="M260 177 H815" stroke="#dce4f1" stroke-width="3"/>
+
+  <text x="260" y="210" font-family="Arial, sans-serif"
+        font-size="23" fill="#52627a">Find work. Build your future.</text>
+</svg>
