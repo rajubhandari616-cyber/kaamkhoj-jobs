@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#173f85">
   <title>KaamKhoj Jobs</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
   <style>
 /* JOB SEEKER DASHBOARD */
 
@@ -1855,7 +1856,7 @@
 <button id="loginAccount">Login</button>
 <button id="logoutAccount">Logout</button>
 <button id="saveProfile">Update My Profile</button>
-<p id="profileMessage"></p>
+  <p id="profileMessage"></p>
 
 <!-- FREELANCER PORTFOLIO -->
 <hr>
@@ -2195,6 +2196,16 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="app.js"></script>
 </body>
+  
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => console.error("Service worker registration failed:", error));
+  });
+}
+</script>
+
 </html>
   
 

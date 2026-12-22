@@ -1,0 +1,29 @@
+
+
+{
+  "name": "KaamKhoj Jobs",
+  "short_name": "KaamKhoj",
+  "description": "Find work. Build your future.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#173f85",
+  "background_color": "#f4f6fb",
+  
+"icons": [
+  {
+    "src": "./kaamkhoj-icon-192.svg",
+    "sizes": "any",
+    "type": "image/svg+xml",
+    "purpose": "any"
+  },
+  {
+    "src": "./kaamkhoj-icon-512.svg",
+    "sizes": "any",
+    "type": "image/svg+xml",
+    "purpose": "any"
+  }
+]
+
+}
