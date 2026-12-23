@@ -1,6 +1,7 @@
 
 
-const CACHE_NAME = "kaamkhoj-static-v1";
+
+const CACHE_NAME = "kaamkhoj-static-v2";
 
 const APP_FILES = [
   "./",
@@ -10,7 +11,9 @@ const APP_FILES = [
   "./manifest.json",
   "./kaamkhoj-logo.svg",
   "./kaamkhoj-icon-192.svg",
-  "./kaamkhoj-icon-512.svg"
+  "./kaamkhoj-icon-512.svg",
+  "./kaamkhoj-icon-192.png",
+  "./kaamkhoj-icon-512.png"
 ];
 
 self.addEventListener("install", event => {
