@@ -4,6 +4,7 @@
 {
   "name": "KaamKhoj Jobs",
   "short_name": "KaamKhoj",
+  "id": "./",
   "description": "Find work. Build your future.",
   "start_url": "./index.html",
   "scope": "./",
