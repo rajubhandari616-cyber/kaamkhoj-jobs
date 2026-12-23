@@ -3268,41 +3268,89 @@ if (jobTypeFilter) {
   jobTypeFilter.addEventListener("change", filterJobs);
 }
 
-  // 9. EMPLOYER REGISTRATION
-  const registerButton = document.getElementById("registerButton");
+  
+// 9. EMPLOYER REGISTRATION
 
-  if (registerButton) {
-    registerButton.addEventListener("click", function () {
-      const form = document.getElementById("employerForm");
+const registerButton = document.getElementById("registerButton");
 
-      if (form) {
-        form.classList.toggle("hidden");
+if (registerButton) {
+  registerButton.addEventListener("click", function () {
+    const form = document.getElementById("employerForm");
+
+    if (form) {
+      form.classList.toggle("hidden");
+    }
+  });
+}
+
+const submitEmployer = document.getElementById("submitEmployer");
+
+if (submitEmployer) {
+  submitEmployer.addEventListener("click", async function () {
+
+    const name = document.getElementById("companyName").value.trim();
+    const contact = document.getElementById("contactName").value.trim();
+    const phone = document.getElementById("employerPhone").value.trim();
+    const country = document.getElementById("companyCountry").value.trim();
+
+    const message = document.getElementById("employerMessage");
+
+    if (!name || !contact || !country) {
+      alert("Please complete all required fields.");
+      return;
+    }
+
+    submitEmployer.disabled = true;
+
+    if (message) {
+      message.textContent = "Submitting your employer registration...";
+    }
+
+    try {
+      const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+      if (userError || !user) {
+        throw new Error("Please log in before registering your company.");
       }
-    });
-  }
 
-  const submitEmployer = document.getElementById("submitEmployer");
+      const { error } = await supabaseClient.rpc(
+        "register_my_employer_profile",
+        {
+          p_company_name: name,
+          p_contact_person: contact,
+          p_phone: phone,
+          p_country: country,
+          p_website: null,
+          p_description: null
+        }
+      );
 
-  if (submitEmployer) {
-    submitEmployer.addEventListener("click", function () {
-
-      const name = document.getElementById("companyName").value.trim();
-      const contact = document.getElementById("contactName").value.trim();
-      const country = document.getElementById("companyCountry").value.trim();
-
-      if (!name || !contact || !country) {
-        alert("Please complete all required fields.");
-        return;
+      if (error) {
+        throw error;
       }
-
-      const message = document.getElementById("employerMessage");
 
       if (message) {
         message.textContent =
-          "Registration received! Online database connection is still needed.";
+          "Registration submitted successfully! Your company is waiting for Admin verification.";
       }
-    });
-  }
+
+      alert("Employer registration submitted successfully!");
+
+    } catch (error) {
+      console.error("Employer registration error:", error);
+
+      if (message) {
+        message.textContent =
+          "Registration failed: " + error.message;
+      }
+
+    } finally {
+      submitEmployer.disabled = false;
+    }
+  });
+}
+
 // LOAD COMPANY NAME INTO NEW JOB FORM
 
 async function loadCompanyNameForJob() {
@@ -6546,7 +6594,8 @@ async function loadEmployerProfile() {
   if (country) country.value = profile.country || "";
 }
 
-// SAVE EMPLOYER PROFILE TO SUPABASE
+ // SAVE EMPLOYER PROFILE TO SUPABASE
+
 if (saveEmployerProfile) {
 
   saveEmployerProfile.addEventListener("click", async function() {
@@ -6554,54 +6603,71 @@ if (saveEmployerProfile) {
     const message =
       document.getElementById("employerProfileMessage");
 
-    const { data: { user }, error: userError } =
-      await supabaseClient.auth.getUser();
+    const companyName =
+      document.getElementById("editCompanyName").value.trim();
 
-    if (userError || !user) {
-      message.textContent = "Please login first.";
-      return;
-    }
+    const contactName =
+      document.getElementById("editContactName").value.trim();
 
-    const profile = {
-      id: user.id,
-      company_name:
-        document.getElementById("editCompanyName").value.trim(),
-      contact_person:
-        document.getElementById("editContactName").value.trim(),
-      phone:
-        document.getElementById("editEmployerPhone").value.trim(),
-      country:
-        document.getElementById("editCompanyCountry").value.trim()
-    };
+    const phone =
+      document.getElementById("editEmployerPhone").value.trim();
 
-    if (
-      !profile.company_name ||
-      !profile.contact_person ||
-      !profile.phone
-    ) {
+    const country =
+      document.getElementById("editCompanyCountry").value.trim();
+
+    if (!companyName || !contactName || !phone || !country) {
       message.textContent =
-        "Please enter company name, contact person and phone number.";
+        "Please enter company name, contact person, phone and country.";
       return;
     }
 
+    saveEmployerProfile.disabled = true;
     message.textContent = "Saving company profile...";
 
-    const { error } = await supabaseClient
-      .from("employer_profiles")
-      .upsert(profile, { onConflict: "id" });
+    try {
 
-    if (error) {
+      const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+      if (userError || !user) {
+        throw new Error("Please login first.");
+      }
+
+      const { error } = await supabaseClient.rpc(
+        "register_my_employer_profile",
+        {
+          p_company_name: companyName,
+          p_contact_person: contactName,
+          p_phone: phone,
+          p_country: country,
+          p_website: null,
+          p_description: null
+        }
+      );
+
+      if (error) {
+        throw error;
+      }
+
+      message.textContent =
+        "Company profile saved successfully! Waiting for Admin verification.";
+
+    } catch (error) {
+
       message.textContent =
         "Company profile save error: " + error.message;
 
       console.error("Employer profile error:", error);
-      return;
+
+    } finally {
+
+      saveEmployerProfile.disabled = false;
+
     }
 
-    message.textContent =
-      "Company profile saved successfully to Supabase!";
   });
 }
+
 
 // LOAD PROFILES WHEN AUTHENTICATED SESSION CHANGES
 
