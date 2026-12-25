@@ -7505,10 +7505,11 @@ if (registerButton) {
       email: email,
       password: password,
       options: {
-        data: {
-          full_name: name
-        }
-      }
+  data: {
+    full_name: name
+  },
+  emailRedirectTo: "https://rajubhandari616-cyber.github.io/kaamkhoj-jobs/"
+}
     });
 
     if (error) {
