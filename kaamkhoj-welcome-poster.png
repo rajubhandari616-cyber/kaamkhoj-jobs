@@ -1,0 +1,9 @@
+
+<!-- KAAMKHOJ BILINGUAL WELCOME POSTER -->
+<section id="kaamkhojWelcome">
+  <img
+    src="kaamkhoj-welcome-poster.png"
+    alt="Welcome to KaamKhoj Jobs - कामखोज Jobs मा स्वागत छ"
+    class="welcome-poster"
+  >
+</section>
